@@ -1,7 +1,7 @@
 # F-ADMIN-ANALYTICS-UI: Admin Analytics UI for Telemetry-Driven Beta Readiness
 
 **Feature:** F-ADMIN-ANALYTICS-UI | **Type:** Fullstack (Frontend + Backend + Shared Schemas) | **Priority:** High (beta readiness gate)
-**Status:** Ready for Merge | **Branch:** `feature/F-ADMIN-ANALYTICS-UI` (off develop @ `46fc0ba`, created 2026-06-10) | **Merged:** —
+**Status:** Done | **Branch:** `feature/F-ADMIN-ANALYTICS-UI` (off develop @ `46fc0ba`, created 2026-06-10; squash-merged + deleted) | **Merged:** 2026-06-15 (squash `207b2e7` via PR #327)
 <!-- Valid Status values: Spec | In Progress | Planning | Review | Ready for Merge | Done -->
 **Created:** 2026-06-10 | **Tier:** Standard-grande | **Dependencies:** F079 ✅ F029 ✅ F113 ✅ F-WEB-HISTORY ✅ F107a ✅ F-WEB-TIER ✅ | **ADR:** ADR-031 (Bearer-only admin auth for `/analytics/*`)
 
@@ -403,7 +403,7 @@ Other architectural choices in this ticket reuse established patterns (no ADR ne
 - [x] `docs/project_notes/decisions.md` — ADR-031 added (AC25)
 - [x] `docs/project_notes/key_facts.md` — Admin route `/admin/analytics` + i18n-light infra + auth migration note added to relevant sections
 - [x] Ticket `## Spec` section written (this section — done at Step 0)
-- [ ] PR opened against `develop` with CI green
+- [x] PR opened against `develop` with CI green
 - [x] Operator smokes AC26 and AC27 planned for `app-dev` post-merge
 - [x] Breaking-change communication: ADR-031 + tracker entry documents that any X-API-Key consumer of `/analytics/*` MUST migrate to bearer post-merge (owner confirmed acceptable — only consumer is Pablo)
 
@@ -434,7 +434,7 @@ Other architectural choices in this ticket reuse established patterns (no ADR ne
 - [x] Step 4: Quality gates pass (lint + typecheck + build + all tests green)
 - [x] Step 5: `code-review-specialist` executed, findings addressed
 - [x] Step 5: `qa-engineer` executed, findings addressed
-- [ ] Step 6: Completion Log filled, tracker updated, PR merged, branch deleted, operator smokes planned
+- [x] Step 6: Completion Log filled, tracker updated, PR merged, branch deleted, operator smokes planned
 
 ---
 
@@ -470,6 +470,9 @@ Other architectural choices in this ticket reuse established patterns (no ADR ne
 | 2026-06-11 | Step 6 — PR + initial /audit-merge claim | Commit `655f5ef` (Step 5 fixes + ticket evidence + tracker sync) + commit `0b50c46` (P2 drift prose cleanup) pushed to `origin/feature/F-ADMIN-ANALYTICS-UI`. PR #327 opened against `develop`. CI polled to completion 🟢 GREEN: ci-success / test-api 5m9s / test-web 1m49s / test-shared / test-bot / test-scraper / changes / Vercel deploys ALL PASS. Pre-merge summary generated for owner external audit. |
 | 2026-06-11 | Step 6 — External audit (gemini agent) APPROVE conditional | Audit verdict: APPROVE the code — merge-ready. Best cycle executed so far (security solid, no regressions, methodology honest). 2 blocking conditions: (1) `/audit-merge` was asserted but NOT actually run with verbatim output in ticket; (2) `key_facts.md:207` contradicted shipped code (said rate-limit "10/60s" — real 30/60s; said intent filter "in-memory post-fetch" — real SQL-level post-Step 5). NITs: MCE row 5 "9 commits" → 10; MCE row 2 "To be re-synced" stale; tracker line 11 narrative stale. Non-blocking impl NITs: Panel A rollback duplicate-track risk, AdminGuard tier-directly (transient FORBIDDEN on deploy-skew, safe direction), ~23 legacy bypass tests (gate coverage relocalized — awareness only). |
 | 2026-06-11 | Step 6 — Audit response: 2 blocking fixes + 3 NITs applied | (1) `/audit-merge` ran for REAL with verbatim output captured in `## Audit Merge Output` section (12 structural + 16 drift checks; STRUCTURAL 12/12 PASS + DRIFT CLEAN; 1 INFO note P5 systemic frozen tickets non-blocking). (2) `key_facts.md:207` corrected: rate-limit 10/60s → **30/60s per `sub`** via `admin:bearer:ratelimit:<sub>` key + `redis.expire()` fire-and-forget note + intent filter "in-memory post-fetch" → "**applied at SQL level via Kysely parameterised fragment** (NOT in-memory; Step 5 review fix)" + adminBypass test opt-out documented. (3) MCE row 5 "9 commits" → 11 commits explicit list; MCE row 2 past-tense ("synced to step 5/6 in commit `655f5ef`"); tracker line 11 narrative updated to Step 6/6 IN-FLIGHT with PR #327 + CI green + 11 commits. MCE row 8 + 9 flipped `[x]`. PARO ANTES DE MERGE — awaiting owner OK after external auditor re-review of this commit. |
+| 2026-06-15 | Step 6 — External auditor RE-REVIEW APPROVE FOR MERGE | All 2 blocking conditions cleared empirically (gemini agent verified `## Audit Merge Output` is real verbatim, key_facts.md correctly says 30/60s + SQL-level, NITs applied) + 2 false-positives validated (401/403 HTTP codes + 925/929 line refs) + CI green on `dd5ece9` + `dd5ece9` docs-only confirmed + merge base UP TO DATE. Auditor quote: "el ciclo mejor ejecutado del encargo: counts honestos, seguridad correcta, y respuesta limpia a los hallazgos." Authorization to proceed with squash-merge + housekeeping. |
+| 2026-06-15 | Step 6 — Squash-merged to develop @ `207b2e7` via PR #327 | 11 commits squashed into single feat commit on develop. Branch `feature/F-ADMIN-ANALYTICS-UI` deleted (remote auto-delete via `gh pr merge --delete-branch`; local pruned). PR #327 state=MERGED at 2026-06-15T10:01:31Z. CI verified green twice (post-Step-5 commit + post-audit-response commit). |
+| 2026-06-15 | Step 6 — Housekeeping (this commit) | Ticket Status: Ready for Merge → **Done**; DoD "PR opened" line `[x]`; Workflow Step 6 `[x]`. ADR-031 Status: Proposed → **Accepted** (merge date 2026-06-15 / SHA `207b2e7`). Tracker Last Updated + Active Feature → Done; Features row in-progress 5/6 → **done 6/6**. Memory entry written: `project_f_admin_analytics_ui.md`. Operator smokes plan AC26 + AC27 documented (assigned to owner; post-deploy verification on `app-dev.nutrixplorer.com` + Vercel `NEXT_PUBLIC_METRICS_ENDPOINT` env var setting). |
 
 ---
 
