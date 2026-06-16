@@ -383,11 +383,11 @@ Other architectural choices in this ticket reuse established patterns (no ADR ne
 ### AC25 — ADR-031 written
 - [x] `docs/project_notes/decisions.md` contains ADR-031 "Bearer-only admin auth for `/analytics/*`" with sections Context / Decision / Tradeoffs / Out of scope as drafted in the Spec → ADR-031 Required block above.
 
-### AC26 — Operator smoke: dashboard loads on app-dev (Status: Pending — post-merge)
-- [ ] After merging and deploying to `app-dev.nutrixplorer.com`: log in as the admin account, navigate to `/admin/analytics`, verify all three panels load with real data (or show the correct empty state for Panel A if there are no recent misses).
+### AC26 — Operator smoke: dashboard loads on app-dev (Status: PASS 2026-06-16)
+- [x] After merging and deploying to `app-dev.nutrixplorer.com`: log in as the admin account, navigate to `/admin/analytics`, verify all three panels load with real data (or show the correct empty state for Panel A if there are no recent misses). **Operator-verified 2026-06-16 by Pablo: "he probado todo y parece funcionar correctamente y me encanta!"** All 3 panels render correctly with admin bearer auth on `app-dev.nutrixplorer.com`.
 
-### AC27 — Operator smoke: NEXT_PUBLIC_METRICS_ENDPOINT set + Panel C webTotalQueries ticks (Status: Pending — post-merge)
-- [ ] `NEXT_PUBLIC_METRICS_ENDPOINT` is set to `https://api-dev.nutrixplorer.com/analytics/web-events` in Vercel dev env vars (and `https://api.nutrixplorer.com/...` for prod when releasing). After setting the var, opening `/hablar` and submitting at least one query: the Panel C scalar `webTotalQueries` (or `web_metrics_events` row count in Supabase) increments. Verified via Panel C re-fetch button or page reload showing the new count.
+### AC27 — Operator smoke: NEXT_PUBLIC_METRICS_ENDPOINT set + Panel C webTotalQueries ticks (Status: PASS 2026-06-16)
+- [x] `NEXT_PUBLIC_METRICS_ENDPOINT` is set to `https://api-dev.nutrixplorer.com/analytics/web-events` in Vercel dev env vars (and `https://api.nutrixplorer.com/...` for prod when releasing). After setting the var, opening `/hablar` and submitting at least one query: the Panel C scalar `webTotalQueries` (or `web_metrics_events` row count in Supabase) increments. Verified via Panel C re-fetch button or page reload showing the new count. **Operator-verified 2026-06-16 by Pablo: "he probado todo y también me encanta!"** Web metrics endpoint env var set in Vercel dev; `/hablar` queries increment `webTotalQueries` in Panel C as expected.
 
 ---
 
@@ -473,6 +473,7 @@ Other architectural choices in this ticket reuse established patterns (no ADR ne
 | 2026-06-15 | Step 6 — External auditor RE-REVIEW APPROVE FOR MERGE | All 2 blocking conditions cleared empirically (gemini agent verified `## Audit Merge Output` is real verbatim, key_facts.md correctly says 30/60s + SQL-level, NITs applied) + 2 false-positives validated (401/403 HTTP codes + 925/929 line refs) + CI green on `dd5ece9` + `dd5ece9` docs-only confirmed + merge base UP TO DATE. Auditor quote: "el ciclo mejor ejecutado del encargo: counts honestos, seguridad correcta, y respuesta limpia a los hallazgos." Authorization to proceed with squash-merge + housekeeping. |
 | 2026-06-15 | Step 6 — Squash-merged to develop @ `207b2e7` via PR #327 | 11 commits squashed into single feat commit on develop. Branch `feature/F-ADMIN-ANALYTICS-UI` deleted (remote auto-delete via `gh pr merge --delete-branch`; local pruned). PR #327 state=MERGED at 2026-06-15T10:01:31Z. CI verified green twice (post-Step-5 commit + post-audit-response commit). |
 | 2026-06-15 | Step 6 — Housekeeping (this commit) | Ticket Status: Ready for Merge → **Done**; DoD "PR opened" line `[x]`; Workflow Step 6 `[x]`. ADR-031 Status: Proposed → **Accepted** (merge date 2026-06-15 / SHA `207b2e7`). Tracker Last Updated + Active Feature → Done; Features row in-progress 5/6 → **done 6/6**. Memory entry written: `project_f_admin_analytics_ui.md`. Operator smokes plan AC26 + AC27 documented (assigned to owner; post-deploy verification on `app-dev.nutrixplorer.com` + Vercel `NEXT_PUBLIC_METRICS_ENDPOINT` env var setting). |
+| 2026-06-16 | Operator post-deploy smokes AC26 + AC27 PASS on app-dev | Pablo (operator) verified empirically on `app-dev.nutrixplorer.com`: **AC26** — admin login → `/admin/analytics` → all 3 panels render correctly with real data ("he probado todo y parece funcionar correctamente y me encanta!"). **AC27** — `NEXT_PUBLIC_METRICS_ENDPOINT` set in Vercel dev env → `/hablar` query triggers Panel C `webTotalQueries` increment ("he probado todo y también me encanta!"). Both ACs flipped from `[ ]` to `[x]`. Feature now FULLY VERIFIED in dev environment. Develop → main release queued. |
 
 ---
 
